@@ -7,128 +7,223 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="styles.css">
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function() {
-            emailjs.init("j8P3bzeNXKRO57k18"); 
-        })();
-    </script>
+    <style>
+        .landing-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .landing-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .landing-hero {
+            padding: 0 0 35px;
+        }
+
+        .landing-title {
+            font-size: clamp(2.3rem, 5vw, 3.6rem);
+            line-height: 1.15;
+            max-width: 780px;
+            margin: 0 auto 15px;
+        }
+
+        .landing-card {
+            margin-top: 0;
+            margin-bottom: 0;
+            text-align: center;
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .landing-card p {
+            font-size: 1.1rem;
+            line-height: 1.75;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .landing-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .email-link {
+            color: var(--primary-brown);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .email-link:hover {
+            color: var(--secondary-brown);
+        }
+
+        @media (max-width: 768px) {
+            .landing-card {
+                padding: 30px 22px;
+            }
+            .landing-card p {
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header class="hero">
-        <div class="container hero-content">
-            <p class="subtitle">MAHDI YOUTH SOCIETY</p>
-            <h1 class="title">CAMP ASAD</h1>
-            <div class="date-badge">SEP 4-7, 2026</div>
-            <h2 class="theme">THEME: Woven Together</h2>
-            <div class="hero-actions">
-                <button id="open-pdf-btn" class="btn btn-secondary sizing-fix">View Camp Package</button>
-                <a href="#schedule" class="btn btn-secondary sizing-fix">View Schedule</a>
-                <a href="scholars.html" class="btn btn-secondary sizing-fix">Scholars & Aalim Hours</a>
-            </div>
+    <div class="landing-wrapper">
+        <div class="landing-main">
+            <header class="hero landing-hero">
+                <div class="container hero-content">
+                    <p class="subtitle">MAHDI YOUTH SOCIETY</p>
+                    <h1 class="title landing-title">Thank You for Attending Camp Asad 2026!</h1>
+                </div>
+            </header>
+
+            <main class="container content-container landing-card">
+                <p>Thank you for being part of Camp Asad 2026 and helping bring our theme, <strong>Woven Together</strong>, to life. We hope you enjoyed your time with us as much as we enjoyed organizing it, and that the friendships, reflections, and memories built over the weekend stay with you long after camp.</p>
+                <p>If you weren't able to join us this year, we missed you and hope to see you in 2027. Stay tuned for more information on what is coming next. If you have any questions or concerns, please email <a href="mailto:mysociety@cig.ca" class="email-link">mysociety@cig.ca</a>.</p>
+            </main>
         </div>
-    </header>
 
-    <main class="container content-container">
-        <!-- Schedule Section -->
-        <section id="schedule" class="section">
-            <h3 class="section-title">Camp Schedule</h3>
-            <p class="section-desc">Review our daily itinerary below. You can also download a dedicated offline version straight to your camera roll.</p>
-            
-            <div class="schedule-img-container">
-                <img src="schedule-wp.png" alt="Camp Asad 2026 Schedule">
-            </div>
-            <p class="mobile-swipe-note"><em>Swipe left and right to view the full schedule.</em></p>
-            
-            <div class="download-action" style="text-align: center; margin-top: 25px;">
-                <a href="schedule-dl.png" download="Camp_Asad_2026_Schedule.png" class="btn btn-primary">
-                    Download Schedule
-                </a>
-            </div>
-        </section>
-
-        <!-- Aalim Hours Booking Section -->
-        <section id="booking" class="section">
-            <h3 class="section-title">Aalim Hours Booking</h3>
-            <p class="section-desc">Book a confidential 15-minute one-on-one session with our scholars. Slots are available between 6:00 AM and 8:00 AM. Note: Bookings close 3 hours prior to the slot time.</p>
-            <p class="cancel-notice"><em>Need to cancel? Please contact a Camp Director directly at least 5 hours in advance so the slot can be given to another camper.</em></p>
-            
-            <div class="booking-container">
-                <!-- Step 1: Select Scholar -->
-                <div class="booking-step">
-                    <h4>1. Select a Scholar</h4>
-                    <div class="scholar-grid" id="scholar-selection">
-                        <button class="scholar-btn" data-scholar="Shaykh Mohammad Al-Saadi">Shaykh M. Al-Saadi</button>
-                        <button class="scholar-btn" data-scholar="Shaykh Murtaza Bachoo">Shaykh Murtaza Bachoo</button>
-                        <button class="scholar-btn" data-scholar="Ustadha Zermina Awan">Sr. Zermina Awan</button>
-                        <button class="scholar-btn" data-scholar="Sayyid Ali Imran">Sayyid Ali Imran</button>
-                    </div>
-                </div>
-
-                <!-- Step 2: Select Date & Time -->
-                <div class="booking-step disabled" id="datetime-step">
-                    <h4>2. Select Date & Time</h4>
-                    <div class="date-tabs">
-                        <button class="date-btn active" data-date="2026-09-05" id="tab-sep5">Sep 5</button>
-                        <button class="date-btn" data-date="2026-09-06" id="tab-sep6">Sep 6</button>
-                        <button class="date-btn" data-date="2026-09-07" id="tab-sep7">Sep 7</button>
-                    </div>
-                    <div class="time-grid" id="time-slots">
-                        <!-- Slots generated by JS -->
-                    </div>
-                </div>
-
-                <!-- Step 3: Attendee Details -->
-                <div class="booking-step disabled" id="form-step">
-                    <h4>3. Your Details</h4>
-                    <form id="booking-form">
-                        <input type="text" id="name" placeholder="Full Name" required>
-                        <input type="email" id="email" placeholder="Email Address" required>
-                        <input type="tel" id="phone" placeholder="Phone Number" required>
-                        <textarea id="notes" rows="4" placeholder="Optional: Any information you'd like to share ahead of time? (Strictly confidential between you, and the scholar.)"></textarea>
-                        
-                        <p class="privacy-notice">By submitting, you agree that your information will be handled in accordance with our privacy policy.</p>
-                        
-                        <button type="submit" class="btn btn-primary submit-btn" id="submit-booking-btn">Confirm Booking</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>Al Mahdi Islamic Community Centre | 510 Concession Road 3, Pickering ON</p>
-    </footer>
-
-    <!-- PDF Modal -->
-    <div id="pdf-modal" class="modal">
-        <div class="modal-content pdf-modal-content">
-            <span class="close-btn" id="close-pdf">&times;</span>
-            <div class="iframe-container desktop-pdf">
-                <iframe src="Camp Asad 2026 Package.pdf" frameborder="0"></iframe>
-            </div>
-            <div class="mobile-pdf-action">
-                <h3 class="section-title" style="font-size: 1.8rem; margin-bottom: 15px;">Camp Package</h3>
-                <p style="margin-bottom: 25px;">Tap below to view the official welcome letter, packing list, rules, and details for Camp Asad 2026.</p>
-                <a href="Camp Asad 2026 Package.pdf" target="_blank" class="btn btn-primary" style="padding: 15px 30px;">Open PDF Document</a>
-            </div>
-        </div>
+        <footer>
+            <p>Al Mahdi Islamic Community Centre | 510 Concession Road 3, Pickering ON</p>
+        </footer>
     </div>
 
-    <!-- Success Modal -->
-    <div id="success-modal" class="modal">
-        <div class="modal-content success-box">
-            <span class="close-btn" id="close-success">&times;</span>
-            <h3 class="section-title">JazakAllah!</h3>
-            <p class="success-msg">Your Aalim Hours booking is confirmed. An email receipt has been sent to you.</p>
-            <p class="success-msg"><strong>Please be sure to be on time to maximize the time spent with the scholar.</strong></p>
-            <p class="cancel-notice mt-20">If you need to cancel, please notify a Camp Director at least 5 hours prior to your slot.</p>
-            <button class="btn btn-primary mt-20" id="success-done-btn" style="width: 100%;">Done</button>
-        </div>
-    </div>
+    <!-- =====================================================================
+         INACTIVE ARCHIVE: CAMP ASAD 2026 FULL SITE CODE
+         Everything inside <template> is completely ignored by browsers.
+         When you are ready to bring the full site back, restore from here.
+         ===================================================================== -->
+    <template id="camp-2026-archive">
+        <!-- EmailJS SDK (Move back into <head> when restoring)
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+        <script type="text/javascript">
+            (function() {
+                emailjs.init("j8P3bzeNXKRO57k18"); 
+            })();
+        </script>
+        -->
 
-    <!-- Firebase Modular Import -->
-    <script type="module" src="script.js"></script>
+        <header class="hero">
+            <div class="container hero-content">
+                <p class="subtitle">MAHDI YOUTH SOCIETY</p>
+                <h1 class="title">CAMP ASAD</h1>
+                <div class="date-badge">SEP 4-7 | 2026</div>
+                <h2 class="theme">THEME: Woven Together.</h2>
+                <div class="hero-actions">
+                    <button id="open-pdf-btn" class="btn btn-secondary sizing-fix">View Camp Package</button>
+                    <a href="#schedule" class="btn btn-secondary sizing-fix">View Schedule</a>
+                    <a href="scholars.html" class="btn btn-secondary sizing-fix">Scholars & Aalim Hours</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container content-container">
+            <!-- Schedule Section -->
+            <section id="schedule" class="section">
+                <h3 class="section-title">Camp Schedule</h3>
+                <p class="section-desc">Review our daily itinerary below. You can also download a dedicated offline version straight to your camera roll.</p>
+                
+                <div class="schedule-img-container">
+                    <img src="schedule-wb.png" alt="Camp Asad 2026 Schedule">
+                </div>
+                <p class="mobile-swipe-note"><em>Swipe left and right to view the full schedule.</em></p>
+                
+                <div class="download-action" style="text-align: center; margin-top: 25px;">
+                    <a href="schedule-dl.png" download="Camp_Asad_2026_Schedule.png" class="btn btn-primary">
+                        Download Schedule
+                    </a>
+                </div>
+            </section>
+
+            <!-- Aalim Hours Booking Section -->
+            <section id="booking" class="section">
+                <h3 class="section-title">Aalim Hours Booking</h3>
+                <p class="section-desc">Book a confidential 15-minute one-on-one session with our scholars. Slots are available between 6:00 AM and 8:00 AM. Note: Bookings close 3 hours prior to the slot time.</p>
+                <p class="cancel-notice"><em>Need to cancel? Please contact a Camp Director directly at least 5 hours in advance so the slot can be given to another camper.</em></p>
+                
+                <div class="booking-container">
+                    <!-- Step 1: Select Scholar -->
+                    <div class="booking-step">
+                        <h4>1. Select a Scholar</h4>
+                        <div class="scholar-grid" id="scholar-selection">
+                            <button class="scholar-btn" data-scholar="Sayyid Ali Imran">Sayyid Ali Imran</button>
+                            <button class="scholar-btn" data-scholar="Shaykh Murtaza Bachoo">Shaykh Murtaza Bachoo</button>
+                            <button class="scholar-btn" data-scholar="Shaykh Mohammad Al-Saadi">Shaykh M. Al-Saadi</button>
+                            <button class="scholar-btn" data-scholar="Ustadha Zermina Awan">Sr. Zermina Awan</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Date & Time -->
+                    <div class="booking-step disabled" id="datetime-step">
+                        <h4>2. Select Date & Time</h4>
+                        <div class="date-tabs">
+                            <button class="date-btn active" data-date="2026-09-05" id="tab-sep5">Sep 5</button>
+                            <button class="date-btn" data-date="2026-09-06" id="tab-sep6">Sep 6</button>
+                            <button class="date-btn" data-date="2026-09-07" id="tab-sep7">Sep 7</button>
+                        </div>
+                        <div class="time-grid" id="time-slots">
+                            <!-- Slots generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Attendee Details -->
+                    <div class="booking-step disabled" id="form-step">
+                        <h4>3. Your Details</h4>
+                        <form id="booking-form">
+                            <input type="text" id="name" placeholder="Full Name" required>
+                            <input type="email" id="email" placeholder="Email Address" required>
+                            <input type="tel" id="phone" placeholder="Phone Number" required>
+                            <textarea id="notes" rows="4" placeholder="Optional: Any information you'd like to share ahead of time? (Strictly confidential between you, the scholar, and the organizer)"></textarea>
+                            
+                            <p class="privacy-notice">By submitting, you agree that your information will be handled in accordance with our privacy policy.</p>
+                            
+                            <button type="submit" class="btn btn-primary submit-btn" id="submit-booking-btn">Confirm Booking</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Al Mahdi Islamic Community Centre | 510 Concession Road 3, Pickering ON</p>
+        </footer>
+
+        <!-- PDF Modal -->
+        <div id="pdf-modal" class="modal">
+            <div class="modal-content pdf-modal-content">
+                <span class="close-btn" id="close-pdf">&times;</span>
+                <div class="iframe-container desktop-pdf">
+                    <iframe src="Camp Asad 2026 Package.pdf" frameborder="0"></iframe>
+                </div>
+                <div class="mobile-pdf-action">
+                    <h3 class="section-title" style="font-size: 1.8rem; margin-bottom: 15px;">Camp Package</h3>
+                    <p style="margin-bottom: 25px;">Tap below to view the official welcome letter, packing list, rules, and details for Camp Asad 2026.</p>
+                    <a href="Camp Asad 2026 Package.pdf" target="_blank" class="btn btn-primary" style="padding: 15px 30px;">Open PDF Document</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content success-box">
+                <span class="close-btn" id="close-success">&times;</span>
+                <h3 class="section-title">JazakAllah!</h3>
+                <p class="success-msg">Your Aalim Hours booking is confirmed. An email receipt has been sent to you.</p>
+                <p class="success-msg"><strong>Please be sure to be on time to maximize the time spent with the scholar.</strong></p>
+                <p class="cancel-notice mt-20">If you need to cancel, please notify a Camp Director at least 5 hours prior to your slot.</p>
+                <button class="btn btn-primary mt-20" id="success-done-btn" style="width: 100%;">Done</button>
+            </div>
+        </div>
+
+        <!-- Firebase Modular Import
+        <script type="module" src="script.js"></script>
+        -->
+    </template>
 </body>
 </html>
